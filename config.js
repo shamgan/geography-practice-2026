@@ -1,0 +1,1 @@
+window.GEO_CONFIG = Object.freeze({url:"",key:""});
