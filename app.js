@@ -16,7 +16,7 @@ async function request(path,body,teacher=false){
  const r=await fetch(cfg.url+path,{method:'POST',headers,body:JSON.stringify(body),signal:controller.signal,credentials:'omit',cache:'no-store'});let data=await r.json();if(!r.ok)throw Error(data.message||data.msg||data.error_description||'הפעולה לא הושלמה');return data;
  }catch(e){if(e.name==='AbortError'||e instanceof TypeError)throw Error('אין אישור מהשרת. בדקו חיבור ונסו שוב; אל תסגרו את הדף.');throw e}finally{clearTimeout(timeout)}
 }
-const rpc=(name,params={},teacher=false)=>request('/rest/v1/'+name,params,teacher);
+const rpc=(name,params={},teacher=false)=>request('/rest/v1/rpc/'+name,params,teacher);
 async function act(fn){if(busy)return;busy=true;note('מתחברים ושומרים…');const disabled=[...app.querySelectorAll('button,input')].map(e=>[e,e.disabled]);disabled.forEach(([e])=>e.disabled=true);try{await fn();note('')}catch(e){note(e.message,true)}finally{busy=false;disabled.forEach(([e,d])=>{if(e.isConnected)e.disabled=d})}}
 const btn=(id,label,secondary=false)=>`<button id="${id}" class="${secondary?'secondary':''}">${label}</button>`;
 function on(id,fn){const el=document.getElementById(id);if(el)el.onclick=fn}
