@@ -1,1 +1,1 @@
-window.GEO_CONFIG = Object.freeze({url:"",key:""});
+window.GEO_CONFIG = Object.freeze({url:"https://hlouuvmhujojxkrszzgd.supabase.co",key:"sb_publishable_hTR_jaCwYTFaTN0WVYSk6Q_jIaaOvMu"});
